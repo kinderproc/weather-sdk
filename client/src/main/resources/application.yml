@@ -3,5 +3,5 @@ server:
 
 weather:
   api:
-    key: 4522987ad0c49de5c255777ddb71c92c
+    key: YOUR_API_KEY_HERE
     mode: ON_DEMAND
