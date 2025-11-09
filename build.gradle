@@ -1,0 +1,61 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.3.2' apply false
+    id 'io.spring.dependency-management' version '1.1.5'
+    id 'checkstyle'
+}
+
+group = 'com.example'
+version = '1.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+subprojects {
+    apply plugin: 'java'
+    apply plugin: 'io.spring.dependency-management'
+    apply plugin: 'checkstyle'
+
+    group = 'com.example'
+    version = '1.0.0'
+
+    repositories {
+        mavenCentral()
+    }
+
+    checkstyle {
+        toolVersion = '10.17.0'
+        config = resources.text.fromFile("$rootDir/config/checkstyle/checkstyle.xml")
+        ignoreFailures = false
+        configProperties = [ "checkstyle.suppressions.file" : "$rootDir/config/checkstyle/suppressions.xml" ]
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+    }
+
+    tasks.withType(Checkstyle).configureEach {
+        reports {
+            xml.required = false
+            html.required = true
+        }
+    }
+
+    test {
+        useJUnitPlatform()
+    }
+}
+
+// Run the client from the root
+tasks.register('bootRun', org.springframework.boot.gradle.tasks.run.BootRun) {
+    group = 'application'
+    description = 'Run client Spring Boot app'
+    dependsOn ':client:bootRun'
+}

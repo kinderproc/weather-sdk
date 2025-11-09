@@ -1,0 +1,12 @@
+.gradle/
+build/
+out/
+.idea/
+*.iml
+*.log
+*.class
+/.settings/
+/target/
+/bin/
+/node_modules/
+.DS_Store
